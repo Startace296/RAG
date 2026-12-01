@@ -248,6 +248,9 @@ class RagService:
             else chunks
         )
         embeddings = self.embedder.embed_documents(embedding_inputs)
+        # The chunker only counts words; store the tokens the embedding model actually reads.
+        for chunk, token_count in zip(chunks, self.embedder.document_token_counts(embedding_inputs)):
+            chunk["token_count"] = token_count
         self.store.build(embeddings, chunks)
         self.store.save()
 
@@ -297,16 +300,41 @@ class RagService:
         results = self._structure_candidates(query_embedding, query, candidate_count)
         if results is None:
             results = self._filter_low_similarity(
-                self.store.search(query_embedding, top_k=candidate_count)
+                self._search_candidates(question, query_embedding, candidate_count)
             )
         if self.retrieval_mode == "hybrid" and results:
             results = self._fuse_keyword_ranks(question, results)
         if query.has_soft_signals and results:
             results = self._fuse_metadata_ranks(query, results)
-        results = self._deduplicate_results(results)
+        # Hybrid candidates can number up to twice candidate_count; the reranker sees the best ones.
+        results = self._deduplicate_results(results)[:candidate_count]
         if self.reranker is not None and results:
             results = self._rerank(question, results)
         return results[: self.top_k]
+
+    def _search_candidates(
+        self, question: str, query_embedding: Any, candidate_count: int
+    ) -> list[SearchResult]:
+        """Return the dense candidates, joined in hybrid mode by the best BM25 chunks.
+
+        Without the BM25 chunks, a chunk that shares the question's exact terms
+        (numbers, names) but sits below the dense top ``candidate_count`` could
+        never be fused or re-ranked. Every candidate is scored by dense
+        similarity, so the similarity threshold still applies to all of them.
+        """
+        results = self.store.search(query_embedding, top_k=candidate_count)
+        if self.retrieval_mode != "hybrid":
+            return results
+        dense_positions = [result["position"] for result in results]
+        extra = [
+            position
+            for position in self.store.keyword_candidates(question, candidate_count)
+            if position not in dense_positions
+        ]
+        if not extra:
+            return results
+        positions = dense_positions + extra
+        return self.store.search_positions(query_embedding, positions, top_k=len(positions))
 
     def _structure_candidates(
         self, query_embedding: Any, query: QueryMetadata, candidate_count: int

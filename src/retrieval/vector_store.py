@@ -269,6 +269,13 @@ class VectorStore:
             self._keyword_index = BM25Index([self._keyword_text(item) for item in self.metadata])
         return self._keyword_index.ranks(query)
 
+    def keyword_candidates(self, query: str, top_k: int) -> list[int]:
+        """Return the positions of the ``top_k`` best BM25 chunks that share a term with ``query``."""
+        self.keyword_ranks(query)  # builds the keyword index when needed
+        scores = self._keyword_index.scores(query)
+        order = np.argsort(-scores, kind="stable")[:top_k]
+        return [int(position) for position in order if scores[position] > 0]
+
     def _keyword_text(self, item: Mapping[str, Any]) -> str:
         header = str(item.get("context_header", "")) if self.keyword_context_header else ""
         return f"{header}\n{item['text']}" if header else str(item["text"])

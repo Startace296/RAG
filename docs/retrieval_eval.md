@@ -106,7 +106,7 @@ $env:HYBRID_CANDIDATES="20"; python evaluation/run_retrieval_eval.py --report ev
 Remove-Item Env:HYBRID_CANDIDATES
 ```
 
-Mỗi cấu hình in một dòng tổng kết. Kết quả chi tiết từng câu được ghi vào `evaluation/results/reranker_eval.json` (mặc định). Hai file có sẵn: `reranker_eval.json` (20 ứng viên, cả bốn cấu hình) và `reranker_eval_candidates10.json` (10 ứng viên, hybrid và hybrid+rerank).
+Mỗi cấu hình in một dòng tổng kết. Kết quả chi tiết từng câu được ghi vào `evaluation/results/reranker_eval.json` (mặc định). Các file có sẵn: `reranker_eval.json` (20 ứng viên, cả bốn cấu hình), `reranker_eval_candidates10.json` (10 ứng viên, hybrid và hybrid+rerank) và `reranker_eval_metadata.json` (như trên, với 30 câu hỏi metadata).
 
 | Trường | Ý nghĩa |
 | --- | --- |
@@ -115,16 +115,20 @@ Mỗi cấu hình in một dòng tổng kết. Kết quả chi tiết từng câ
 | `context_keyword_ratio` | Tỷ lệ `expected_keywords` có trong văn bản của top-k chunk (ngữ cảnh đưa cho LLM). |
 | `avg_retrieve_ms` | Thời gian `retrieve()` trung bình mỗi câu, không tính thời gian nạp mô hình. |
 
-Kết quả trên 29 câu (e5-small, recursive 300/50, loại header, `TOP_K=5`, `HYBRID_CANDIDATES=20` trừ hai dòng cuối, reranker `bge-reranker-v2-m3` trên CPU, laptop RTX 3050 4GB / RAM 16GB):
+Kết quả trên 29 câu (structured + context header + lọc metadata, e5-small, recursive 300/50, loại header, `TOP_K=5`, `HYBRID_CANDIDATES=20` trừ hai dòng cuối, reranker `bge-reranker-v2-m3` trên CPU, laptop RTX 3050 4GB / RAM 16GB):
 
 | Cấu hình | page_hit | MRR | Keyword trong context | ms / câu |
 | --- | --- | --- | --- | --- |
-| dense | 0.966 | 0.880 | 0.957 | 18 |
-| hybrid | 1.000 | 0.943 | 0.991 | 20 |
-| dense+rerank | 1.000 | 0.977 | 0.991 | 19 683 |
-| hybrid+rerank | 1.000 | 0.977 | 0.991 | 19 712 |
-| hybrid, `HYBRID_CANDIDATES=10` | 1.000 | 0.943 | 0.991 | 19 |
-| **hybrid+rerank, `HYBRID_CANDIDATES=10` (mặc định)** | 1.000 | 0.977 | 0.991 | 10 081 |
+| dense | 1.000 | 0.891 | 0.991 | 20 |
+| hybrid | 1.000 | 0.908 | 0.991 | 27 |
+| dense+rerank | 1.000 | 0.948 | 0.991 | 17 163 |
+| hybrid+rerank | 1.000 | 0.948 | 0.991 | 16 989 |
+| hybrid, `HYBRID_CANDIDATES=10` | 1.000 | 0.891 | 0.991 | 22 |
+| **hybrid+rerank, `HYBRID_CANDIDATES=10` (mặc định)** | 1.000 | 0.948 | 0.991 | 9 201 |
+
+Trên 30 câu hỏi metadata với 10 ứng viên, reranker làm MRR giảm nhẹ: hybrid 0.942, hybrid+rerank 0.936.
+
+Các số trên đo với bộ đọc phiên bản 5 (sau khi sửa lỗi mất dòng nguồn của hình, xem BAO_CAO.md mục 3.5.6).
 
 Script này cũng tái lập được cột "Từ khóa đáp án có trong ngữ cảnh" của bảng 7.5 (`context_keyword_ratio`), điều mà `run_kinhtevn_rag_eval.py` không làm được.
 

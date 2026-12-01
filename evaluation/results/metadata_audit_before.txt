@@ -1,0 +1,18 @@
+Ground truth: 54 hình, 3 bảng, 3 hộp
+Chunks: 146 {'document_info': 1, 'body': 88, 'figure': 54, 'table': 3}
+Kiểm tra                                         Đạt  Lỗi
+Hình có chunk riêng                          54/54    
+Hình nằm đúng trang                          54/54    
+Hình có data_source                          37/54    3, 4, 5, 6, 9, 10, 11, 22, 24, 25, 26, 27, 28, 29, 30, 31, 47
+Hình có ảnh, không dùng chung ảnh            54/54    
+Mọi ảnh biểu đồ trên trang được gán cho hình   18/19    p21
+Hình được trích dẫn có câu bình luận         53/53    
+Bảng có chunk riêng                           3/3     
+Bảng có data_source                           3/3     
+Hộp được gán box_id                           3/3     
+Đoạn văn trích dẫn hình có figure_refs       33/33    
+Đoạn văn không lẫn nguồn của biểu đồ         88/88    
+Không chứa dấu chìm                         146/146   
+Không chứa header                           146/146   
+Không chứa mục lục                          146/146   
+Số chunk có trường: {'heading_path': 142, 'context_header': 142, 'figure_refs': 87, 'data_source': 40, 'time_periods': 96, 'value_types': 28, 'box_id': 14, 'image_refs': 54}

@@ -1,0 +1,5 @@
+dense             page_hit_rate=1.000 mrr=0.891 context_keyword_ratio=0.991 avg_context_chars=5471.172 avg_retrieve_ms=20.168
+hybrid            page_hit_rate=1.000 mrr=0.908 context_keyword_ratio=0.991 avg_context_chars=5574.897 avg_retrieve_ms=27.376
+dense+rerank      page_hit_rate=1.000 mrr=0.948 context_keyword_ratio=0.991 avg_context_chars=5667.759 avg_retrieve_ms=17163.340
+hybrid+rerank     page_hit_rate=1.000 mrr=0.948 context_keyword_ratio=0.991 avg_context_chars=5603.724 avg_retrieve_ms=16988.718
+Report: evaluation\results\reranker_eval.json

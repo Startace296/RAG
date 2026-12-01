@@ -478,6 +478,7 @@ def _build_chunk(
         "start_word": start_word,
         "end_word": end_word,
         "word_count": len(words),
+        # Word count until RagService.rebuild_index replaces it with embedding-model tokens.
         "token_count": len(words),
         "char_count": len(text),
         "section_title": section_title,

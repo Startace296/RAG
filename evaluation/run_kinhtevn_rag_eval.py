@@ -1,6 +1,8 @@
 import argparse
 import json
+import os
 import sys
+import time
 from pathlib import Path
 from typing import Any
 
@@ -62,17 +64,20 @@ def answer_keyword_hits(answer: str, question: dict[str, Any]) -> dict[str, Any]
 
 
 def run_question(service: RagService, question: dict[str, Any]) -> dict[str, Any]:
+    started = time.perf_counter()
     response = service.answer(str(question["question"]))
+    seconds = time.perf_counter() - started
     sources = response["sources"]
     page_eval = source_hits(sources, question)
     keyword_eval = answer_keyword_hits(response["answer"], question)
     return {
         "id": question.get("id", ""),
-        "type": question.get("type", ""),
+        "type": question.get("type") or question.get("need", ""),
         "question": question["question"],
         "expected_answer": question.get("expected_answer", ""),
         "answer": response["answer"],
         "sources": sources,
+        "seconds": round(seconds, 2),
         **page_eval,
         **keyword_eval,
     }
@@ -104,6 +109,7 @@ def summarize(rows: list[dict[str, Any]]) -> dict[str, Any]:
             if no_context_rows
             else None
         ),
+        "avg_seconds": sum(row["seconds"] for row in rows) / len(rows) if rows else None,
     }
 
 
@@ -120,10 +126,24 @@ def main() -> None:
     parser.add_argument("--limit", type=int, default=0)
     parser.add_argument("--include-answer-checks", action="store_true")
     parser.add_argument("--rebuild", action="store_true")
+    parser.add_argument(
+        "--config",
+        help="document model configuration from run_document_model_eval.py (A_page ... D_filters); "
+        "uses its index under storage/eval/<config> and keeps the re-ranker and LLM from .env",
+    )
     args = parser.parse_args()
 
     pdf_path = resolve_path(args.pdf)
     storage_dir = resolve_path(args.storage_dir)
+    if args.config:
+        from run_document_model_eval import CONFIGS
+
+        document_model, context_header, metadata_filters = CONFIGS[args.config]
+        # Environment variables set here win over .env (load_dotenv does not override).
+        os.environ["DOCUMENT_MODEL"] = document_model
+        os.environ["CONTEXT_HEADER"] = str(context_header).lower()
+        os.environ["METADATA_FILTERS"] = str(metadata_filters).lower()
+        storage_dir = DEFAULT_STORAGE_DIR / "eval" / args.config
     questions = load_jsonl(args.questions)
     if args.include_answer_checks:
         questions.extend(load_jsonl(args.answer_checks))

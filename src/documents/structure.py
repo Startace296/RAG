@@ -168,9 +168,12 @@ def extract_page_segments(
         )
         table_regions.append((table, source.bbox[1] if source else float(page.rect.height), source))
 
-    # Route captions, sources and table cells to their owner, top to bottom.
+    # Route captions, sources and table cells to their owner, top to bottom. Blocks
+    # on the same row go left to right, so the panels of one figure keep their order
+    # (Hình 29: "A. …" on the left sits 1 pt lower than "B. …" on the right).
     remaining: list[_Block] = []
-    for block in by_position:
+    by_row = sorted(body_blocks, key=lambda block: (round(block.bbox[1] / TABLE_ROW_TOLERANCE), block.bbox[0]))
+    for block in by_row:
         region = next(
             (
                 (table, source)
@@ -395,11 +398,17 @@ def _read_blocks(page: pymupdf.Page, is_noise_line: Callable[[str, float], bool]
             blocks.append(_Block(tuple(float(v) for v in raw.get("bbox", (0, 0, 0, 0))), lines))
 
     # A line printed several times on one page is a stamp ("Public Disclosure Authorized").
+    # Source lines repeat too when several charts share one source
+    # ("Nguồn: SBV và tính toán của NHTG." under figures 26–28), but they are content.
     counts: dict[str, int] = {}
     for block in blocks:
         for line in block.lines:
             counts[line.text] = counts.get(line.text, 0) + 1
-    stamps = {text for text, count in counts.items() if count >= STAMP_REPEATS and len(text) >= STAMP_MIN_CHARS}
+    stamps = {
+        text
+        for text, count in counts.items()
+        if count >= STAMP_REPEATS and len(text) >= STAMP_MIN_CHARS and not text.lower().startswith(SOURCE_PREFIXES)
+    }
     for block in blocks:
         block.lines = [line for line in block.lines if line.text not in stamps]
     return [block for block in blocks if block.lines]
@@ -516,6 +525,11 @@ def _closest_owner(
             continue
         if best is None or abs(gap) < best[0]:
             best = (abs(gap), owner)
+    if best is None and same_column:
+        # A figure can span both columns with one label (Hình 29: panel A left,
+        # panel B right). With no label above in its own column, a caption,
+        # source line or chart belongs to the label beside it.
+        return _closest_owner(block, owners, mid_x, max_gap, same_column=False, slack=slack)
     return best[1] if best else None
 
 
@@ -556,7 +570,8 @@ def _table_rows(cells: list[_Block]) -> list[str]:
 def _owner_segment(owner: _Owner) -> DocumentSegment:
     label = "Hình" if owner.kind == "figure" else "Bảng"
     caption = " ".join(owner.captions).strip()
-    source = " ".join(owner.sources).strip()
+    # Panels of one figure often repeat the same source line.
+    source = " ".join(dict.fromkeys(owner.sources)).strip()
     parts = [f"{label} {owner.number}: {caption}".rstrip(": ")]
     if owner.kind == "table":
         parts.extend(_table_rows(owner.cells))
@@ -579,7 +594,8 @@ def _owner_segment(owner: _Owner) -> DocumentSegment:
 
 def _source_name(source: str) -> str:
     """Return the "Nguồn: ..." part without notes ("Ghi chú: ...")."""
-    match = re.search(r"Nguồn\s*:\s*(.*?)(?:Ghi chú\s*:|$)", source, re.S)
+    # The colon is missing in some captions ("Nguồn MOF và tính toán của NHTG.").
+    match = re.search(r"Nguồn\s*:?\s*(.*?)(?:Ghi chú\s*:|$)", source, re.S)
     return match.group(1).strip().rstrip(".") if match else ""
 
 

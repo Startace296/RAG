@@ -5,34 +5,36 @@
       "summary": {
         "questions": 29,
         "page_hit_rate": 1.0,
-        "mrr": 0.9425287356321839,
+        "mrr": 0.8908045977011494,
         "context_keyword_ratio": 0.9913793103448276,
-        "avg_retrieve_ms": 19.184237956229982
+        "avg_context_chars": 5547.172413793103,
+        "avg_retrieve_ms": 21.785517243250947
       },
       "questions": [
         {
           "id": "kinhtevn_001",
           "pages": [
             1,
-            5,
-            30,
-            16,
-            16
+            1,
+            11,
+            12,
+            15
           ],
           "page_hit": true,
           "reciprocal_rank": 1.0,
-          "keyword_ratio": 1.0
+          "keyword_ratio": 1.0,
+          "context_chars": 1798
         },
         {
           "id": "kinhtevn_002",
           "pages": [
             5,
-            5,
             8
           ],
           "page_hit": true,
           "reciprocal_rank": 1.0,
-          "keyword_ratio": 1.0
+          "keyword_ratio": 1.0,
+          "context_chars": 2370
         },
         {
           "id": "kinhtevn_003",
@@ -41,63 +43,68 @@
             8,
             8,
             4,
-            5
+            28
           ],
           "page_hit": true,
           "reciprocal_rank": 0.5,
-          "keyword_ratio": 1.0
+          "keyword_ratio": 1.0,
+          "context_chars": 6720
         },
         {
           "id": "kinhtevn_004",
           "pages": [
             9,
-            9,
             15,
-            5,
-            14
+            15,
+            14,
+            13
           ],
           "page_hit": true,
           "reciprocal_rank": 1.0,
-          "keyword_ratio": 1.0
+          "keyword_ratio": 1.0,
+          "context_chars": 6953
         },
         {
           "id": "kinhtevn_005",
           "pages": [
-            9,
             28,
             9,
+            28,
             28,
             27
           ],
           "page_hit": true,
-          "reciprocal_rank": 1.0,
-          "keyword_ratio": 1.0
+          "reciprocal_rank": 0.5,
+          "keyword_ratio": 1.0,
+          "context_chars": 7790
         },
         {
           "id": "kinhtevn_006",
           "pages": [
             9,
-            9,
+            29,
             29,
             11,
-            29
+            11
           ],
           "page_hit": true,
           "reciprocal_rank": 1.0,
-          "keyword_ratio": 1.0
+          "keyword_ratio": 1.0,
+          "context_chars": 5575
         },
         {
           "id": "kinhtevn_007",
           "pages": [
             10,
             10,
-            30,
-            9,
-            11
+            10,
+            10,
+            12
           ],
           "page_hit": true,
           "reciprocal_rank": 1.0,
-          "keyword_ratio": 1.0
+          "keyword_ratio": 1.0,
+          "context_chars": 4440
         },
         {
           "id": "kinhtevn_008",
@@ -105,43 +112,46 @@
             10,
             10,
             28,
-            11,
-            16
+            16,
+            11
           ],
           "page_hit": true,
           "reciprocal_rank": 1.0,
-          "keyword_ratio": 1.0
+          "keyword_ratio": 1.0,
+          "context_chars": 5479
         },
         {
           "id": "kinhtevn_009",
           "pages": [
             11,
-            11,
-            21,
+            29,
             9,
-            9
+            17,
+            29
           ],
           "page_hit": true,
           "reciprocal_rank": 1.0,
-          "keyword_ratio": 1.0
+          "keyword_ratio": 1.0,
+          "context_chars": 7493
         },
         {
           "id": "kinhtevn_010",
           "pages": [
             12,
             12,
-            12,
+            30,
             31,
-            18
+            10
           ],
           "page_hit": true,
           "reciprocal_rank": 1.0,
-          "keyword_ratio": 1.0
+          "keyword_ratio": 1.0,
+          "context_chars": 6079
         },
         {
           "id": "kinhtevn_011",
           "pages": [
-            9,
+            14,
             9,
             13,
             13,
@@ -149,46 +159,50 @@
           ],
           "page_hit": true,
           "reciprocal_rank": 0.3333333333333333,
-          "keyword_ratio": 1.0
+          "keyword_ratio": 1.0,
+          "context_chars": 5789
         },
         {
           "id": "kinhtevn_012",
           "pages": [
             14,
-            20,
-            15,
             14,
-            9
+            15,
+            20,
+            17
           ],
           "page_hit": true,
           "reciprocal_rank": 1.0,
-          "keyword_ratio": 1.0
+          "keyword_ratio": 1.0,
+          "context_chars": 7138
         },
         {
           "id": "kinhtevn_013",
           "pages": [
             15,
-            28,
             15,
-            14,
+            28,
+            17,
             20
           ],
           "page_hit": true,
           "reciprocal_rank": 1.0,
-          "keyword_ratio": 1.0
+          "keyword_ratio": 1.0,
+          "context_chars": 6327
         },
         {
           "id": "kinhtevn_014",
           "pages": [
             17,
-            19,
-            19,
             17,
+            14,
+            19,
             13
           ],
           "page_hit": true,
           "reciprocal_rank": 1.0,
-          "keyword_ratio": 1.0
+          "keyword_ratio": 1.0,
+          "context_chars": 7745
         },
         {
           "id": "kinhtevn_015",
@@ -196,129 +210,138 @@
             18,
             18,
             17,
-            17,
-            11
+            11,
+            13
           ],
           "page_hit": true,
           "reciprocal_rank": 1.0,
-          "keyword_ratio": 0.75
+          "keyword_ratio": 0.75,
+          "context_chars": 5865
         },
         {
           "id": "kinhtevn_016",
           "pages": [
             19,
-            7,
-            7,
-            8,
-            25
+            19,
+            19,
+            19
           ],
           "page_hit": true,
           "reciprocal_rank": 1.0,
-          "keyword_ratio": 1.0
+          "keyword_ratio": 1.0,
+          "context_chars": 6696
         },
         {
           "id": "kinhtevn_017",
           "pages": [
             20,
             20,
-            29,
-            29,
-            30
+            20,
+            20,
+            27
           ],
           "page_hit": true,
           "reciprocal_rank": 1.0,
-          "keyword_ratio": 1.0
+          "keyword_ratio": 1.0,
+          "context_chars": 4071
         },
         {
           "id": "kinhtevn_018",
           "pages": [
             21,
-            16,
             21,
-            16,
-            13
+            13,
+            13,
+            16
           ],
           "page_hit": true,
           "reciprocal_rank": 1.0,
-          "keyword_ratio": 1.0
+          "keyword_ratio": 1.0,
+          "context_chars": 6372
         },
         {
           "id": "kinhtevn_019",
           "pages": [
+            22,
             21,
             11,
-            29,
             11,
             11
           ],
           "page_hit": true,
-          "reciprocal_rank": 1.0,
-          "keyword_ratio": 1.0
+          "reciprocal_rank": 0.5,
+          "keyword_ratio": 1.0,
+          "context_chars": 3821
         },
         {
           "id": "kinhtevn_020",
           "pages": [
+            23,
             22,
             25,
             25,
-            24,
-            25
+            24
           ],
           "page_hit": true,
-          "reciprocal_rank": 1.0,
-          "keyword_ratio": 1.0
+          "reciprocal_rank": 0.5,
+          "keyword_ratio": 1.0,
+          "context_chars": 4086
         },
         {
           "id": "kinhtevn_021",
           "pages": [
             23,
             23,
+            11,
             25,
-            25,
-            26
+            17
           ],
           "page_hit": true,
           "reciprocal_rank": 1.0,
-          "keyword_ratio": 1.0
+          "keyword_ratio": 1.0,
+          "context_chars": 6095
         },
         {
           "id": "kinhtevn_022",
           "pages": [
-            23,
-            20,
             24,
             23,
-            26
+            11,
+            23,
+            23
           ],
           "page_hit": true,
-          "reciprocal_rank": 1.0,
-          "keyword_ratio": 1.0
+          "reciprocal_rank": 0.5,
+          "keyword_ratio": 1.0,
+          "context_chars": 3199
         },
         {
           "id": "kinhtevn_023",
           "pages": [
             24,
+            24,
             20,
-            27,
-            25,
-            23
+            9,
+            27
           ],
           "page_hit": true,
           "reciprocal_rank": 1.0,
-          "keyword_ratio": 1.0
+          "keyword_ratio": 1.0,
+          "context_chars": 5077
         },
         {
           "id": "kinhtevn_024",
           "pages": [
             25,
             25,
-            23,
-            7,
-            7
+            25,
+            25,
+            25
           ],
           "page_hit": true,
           "reciprocal_rank": 1.0,
-          "keyword_ratio": 1.0
+          "keyword_ratio": 1.0,
+          "context_chars": 4490
         },
         {
           "id": "kinhtevn_025",
@@ -327,63 +350,68 @@
             31,
             31,
             26,
-            5
+            29
           ],
           "page_hit": true,
           "reciprocal_rank": 1.0,
-          "keyword_ratio": 1.0
+          "keyword_ratio": 1.0,
+          "context_chars": 6155
         },
         {
           "id": "kinhtevn_026",
           "pages": [
             27,
-            20,
+            27,
             27,
             30,
-            13
+            20
           ],
           "page_hit": true,
           "reciprocal_rank": 1.0,
-          "keyword_ratio": 1.0
+          "keyword_ratio": 1.0,
+          "context_chars": 4945
         },
         {
           "id": "kinhtevn_027",
           "pages": [
             28,
             31,
-            9,
+            28,
             8,
-            9
+            29
           ],
           "page_hit": true,
           "reciprocal_rank": 1.0,
-          "keyword_ratio": 1.0
+          "keyword_ratio": 1.0,
+          "context_chars": 6650
         },
         {
           "id": "kinhtevn_028",
           "pages": [
             30,
-            9,
-            9,
             29,
-            30
+            30,
+            9,
+            29
           ],
           "page_hit": true,
           "reciprocal_rank": 1.0,
-          "keyword_ratio": 1.0
+          "keyword_ratio": 1.0,
+          "context_chars": 6452
         },
         {
           "id": "kinhtevn_029",
           "pages": [
-            8,
             31,
             8,
             31,
-            31
+            31,
+            8
           ],
           "page_hit": true,
-          "reciprocal_rank": 0.5,
-          "keyword_ratio": 1.0
+          "reciprocal_rank": 1.0,
+          "keyword_ratio": 1.0,
+          "context_chars": 5198
         }
       ]
     },
@@ -391,34 +419,36 @@
       "summary": {
         "questions": 29,
         "page_hit_rate": 1.0,
-        "mrr": 0.9770114942528735,
+        "mrr": 0.9482758620689655,
         "context_keyword_ratio": 0.9913793103448276,
-        "avg_retrieve_ms": 10080.50446193023
+        "avg_context_chars": 5567.551724137931,
+        "avg_retrieve_ms": 9201.227303439799
       },
       "questions": [
         {
           "id": "kinhtevn_001",
           "pages": [
             1,
-            5,
-            9,
-            9,
-            7
+            1,
+            12,
+            30,
+            11
           ],
           "page_hit": true,
           "reciprocal_rank": 1.0,
-          "keyword_ratio": 1.0
+          "keyword_ratio": 1.0,
+          "context_chars": 2314
         },
         {
           "id": "kinhtevn_002",
           "pages": [
             5,
-            5,
             8
           ],
           "page_hit": true,
           "reciprocal_rank": 1.0,
-          "keyword_ratio": 1.0
+          "keyword_ratio": 1.0,
+          "context_chars": 2370
         },
         {
           "id": "kinhtevn_003",
@@ -431,85 +461,92 @@
           ],
           "page_hit": true,
           "reciprocal_rank": 1.0,
-          "keyword_ratio": 1.0
+          "keyword_ratio": 1.0,
+          "context_chars": 6240
         },
         {
           "id": "kinhtevn_004",
           "pages": [
             9,
-            9,
+            14,
             14,
             13,
             15
           ],
           "page_hit": true,
           "reciprocal_rank": 1.0,
-          "keyword_ratio": 1.0
+          "keyword_ratio": 1.0,
+          "context_chars": 7024
         },
         {
           "id": "kinhtevn_005",
           "pages": [
             9,
-            9,
+            28,
             28,
             28,
             27
           ],
           "page_hit": true,
           "reciprocal_rank": 1.0,
-          "keyword_ratio": 1.0
+          "keyword_ratio": 1.0,
+          "context_chars": 7157
         },
         {
           "id": "kinhtevn_006",
           "pages": [
             9,
-            9,
             29,
             29,
+            11,
             11
           ],
           "page_hit": true,
           "reciprocal_rank": 1.0,
-          "keyword_ratio": 1.0
+          "keyword_ratio": 1.0,
+          "context_chars": 5575
         },
         {
           "id": "kinhtevn_007",
           "pages": [
             10,
             10,
-            9,
-            29,
-            11
+            10,
+            10,
+            9
           ],
           "page_hit": true,
           "reciprocal_rank": 1.0,
-          "keyword_ratio": 1.0
+          "keyword_ratio": 1.0,
+          "context_chars": 5031
         },
         {
           "id": "kinhtevn_008",
           "pages": [
             10,
+            10,
+            10,
             11,
-            11,
-            21,
-            10
+            16
           ],
           "page_hit": true,
           "reciprocal_rank": 1.0,
-          "keyword_ratio": 1.0
+          "keyword_ratio": 1.0,
+          "context_chars": 5183
         },
         {
           "id": "kinhtevn_009",
           "pages": [
             11,
-            11,
             29,
             29,
-            9
+            9,
+            21
           ],
           "page_hit": true,
           "reciprocal_rank": 1.0,
-          "keyword_ratio": 1.0
+          "keyword_ratio": 1.0,
+          "context_chars": 6261
         },
         {
           "id": "kinhtevn_010",
@@ -522,46 +559,50 @@
           ],
           "page_hit": true,
           "reciprocal_rank": 1.0,
-          "keyword_ratio": 1.0
+          "keyword_ratio": 1.0,
+          "context_chars": 6289
         },
         {
           "id": "kinhtevn_011",
           "pages": [
             13,
             9,
-            9,
             13,
-            29
+            29,
+            9
           ],
           "page_hit": true,
           "reciprocal_rank": 1.0,
-          "keyword_ratio": 1.0
+          "keyword_ratio": 1.0,
+          "context_chars": 6104
         },
         {
           "id": "kinhtevn_012",
           "pages": [
             14,
+            14,
+            15,
             20,
-            9,
-            9,
             15
           ],
           "page_hit": true,
           "reciprocal_rank": 1.0,
-          "keyword_ratio": 1.0
+          "keyword_ratio": 1.0,
+          "context_chars": 6071
         },
         {
           "id": "kinhtevn_013",
           "pages": [
             15,
             15,
-            9,
-            9,
-            13
+            14,
+            20,
+            17
           ],
           "page_hit": true,
           "reciprocal_rank": 1.0,
-          "keyword_ratio": 1.0
+          "keyword_ratio": 1.0,
+          "context_chars": 6121
         },
         {
           "id": "kinhtevn_014",
@@ -570,11 +611,12 @@
             17,
             13,
             19,
-            31
+            14
           ],
           "page_hit": true,
           "reciprocal_rank": 1.0,
-          "keyword_ratio": 1.0
+          "keyword_ratio": 1.0,
+          "context_chars": 8446
         },
         {
           "id": "kinhtevn_015",
@@ -583,37 +625,39 @@
             18,
             13,
             20,
-            11
+            17
           ],
           "page_hit": true,
           "reciprocal_rank": 1.0,
-          "keyword_ratio": 0.75
+          "keyword_ratio": 0.75,
+          "context_chars": 6291
         },
         {
           "id": "kinhtevn_016",
           "pages": [
             19,
-            7,
-            25,
-            7,
-            7
+            19,
+            19,
+            19
           ],
           "page_hit": true,
           "reciprocal_rank": 1.0,
-          "keyword_ratio": 1.0
+          "keyword_ratio": 1.0,
+          "context_chars": 6696
         },
         {
           "id": "kinhtevn_017",
           "pages": [
             20,
             20,
-            29,
-            29,
-            27
+            20,
+            27,
+            20
           ],
           "page_hit": true,
           "reciprocal_rank": 1.0,
-          "keyword_ratio": 1.0
+          "keyword_ratio": 1.0,
+          "context_chars": 4071
         },
         {
           "id": "kinhtevn_018",
@@ -626,85 +670,92 @@
           ],
           "page_hit": true,
           "reciprocal_rank": 1.0,
-          "keyword_ratio": 1.0
+          "keyword_ratio": 1.0,
+          "context_chars": 6222
         },
         {
           "id": "kinhtevn_019",
           "pages": [
+            22,
             21,
-            9,
             29,
             9,
-            29
+            11
           ],
           "page_hit": true,
-          "reciprocal_rank": 1.0,
-          "keyword_ratio": 1.0
+          "reciprocal_rank": 0.5,
+          "keyword_ratio": 1.0,
+          "context_chars": 4084
         },
         {
           "id": "kinhtevn_020",
           "pages": [
+            23,
             22,
             25,
             25,
-            23,
-            24
+            13
           ],
           "page_hit": true,
-          "reciprocal_rank": 1.0,
-          "keyword_ratio": 1.0
+          "reciprocal_rank": 0.5,
+          "keyword_ratio": 1.0,
+          "context_chars": 5282
         },
         {
           "id": "kinhtevn_021",
           "pages": [
             23,
+            11,
             23,
             25,
-            30,
-            9
+            30
           ],
           "page_hit": true,
           "reciprocal_rank": 1.0,
-          "keyword_ratio": 1.0
+          "keyword_ratio": 1.0,
+          "context_chars": 4995
         },
         {
           "id": "kinhtevn_022",
           "pages": [
             23,
+            11,
+            24,
             23,
-            20,
-            13,
-            26
+            13
           ],
           "page_hit": true,
           "reciprocal_rank": 1.0,
-          "keyword_ratio": 1.0
+          "keyword_ratio": 1.0,
+          "context_chars": 4211
         },
         {
           "id": "kinhtevn_023",
           "pages": [
             24,
-            23,
+            24,
             27,
-            20,
-            23
+            23,
+            20
           ],
           "page_hit": true,
           "reciprocal_rank": 1.0,
-          "keyword_ratio": 1.0
+          "keyword_ratio": 1.0,
+          "context_chars": 5012
         },
         {
           "id": "kinhtevn_024",
           "pages": [
             25,
             25,
-            23,
-            7,
+            25,
+            25,
             25
           ],
           "page_hit": true,
           "reciprocal_rank": 1.0,
-          "keyword_ratio": 1.0
+          "keyword_ratio": 1.0,
+          "context_chars": 5682
         },
         {
           "id": "kinhtevn_025",
@@ -717,46 +768,50 @@
           ],
           "page_hit": true,
           "reciprocal_rank": 1.0,
-          "keyword_ratio": 1.0
+          "keyword_ratio": 1.0,
+          "context_chars": 5433
         },
         {
           "id": "kinhtevn_026",
           "pages": [
             27,
             27,
-            20,
-            20,
-            27
+            27,
+            27,
+            20
           ],
           "page_hit": true,
           "reciprocal_rank": 1.0,
-          "keyword_ratio": 1.0
+          "keyword_ratio": 1.0,
+          "context_chars": 5012
         },
         {
           "id": "kinhtevn_027",
           "pages": [
             28,
+            28,
             31,
-            8,
-            13,
-            9
+            31,
+            8
           ],
           "page_hit": true,
           "reciprocal_rank": 1.0,
-          "keyword_ratio": 1.0
+          "keyword_ratio": 1.0,
+          "context_chars": 6149
         },
         {
           "id": "kinhtevn_028",
           "pages": [
             9,
-            9,
             30,
-            30,
-            29
+            29,
+            31,
+            30
           ],
           "page_hit": true,
-          "reciprocal_rank": 0.3333333333333333,
-          "keyword_ratio": 1.0
+          "reciprocal_rank": 0.5,
+          "keyword_ratio": 1.0,
+          "context_chars": 6204
         },
         {
           "id": "kinhtevn_029",
@@ -764,12 +819,13 @@
             31,
             31,
             8,
-            31,
-            8
+            8,
+            31
           ],
           "page_hit": true,
           "reciprocal_rank": 1.0,
-          "keyword_ratio": 1.0
+          "keyword_ratio": 1.0,
+          "context_chars": 5929
         }
       ]
     }

@@ -1,6 +1,8 @@
-.................
+...................................................WARNING clustering 200 points to 64 centroids: please provide at least 2496 training points
+.WARNING clustering 200 points to 64 centroids: please provide at least 2496 training points
+......
 ----------------------------------------------------------------------
-Ran 17 tests in 0.322s
+Ran 58 tests in 5.776s
 
 OK
 Consider using the pymupdf_layout package for a greatly improved page layout analysis.

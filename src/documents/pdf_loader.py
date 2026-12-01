@@ -22,7 +22,7 @@ DOCUMENT_HASH_CHUNK_SIZE = 1024 * 1024
 LAYOUT_TEXT_PREVIEW_CHARS = 160
 DEFAULT_IMAGE_MIN_SIDE = 32
 # Bump when text extraction or chunk text changes so saved indexes are rebuilt.
-DOCUMENT_PARSER_VERSION = 4
+DOCUMENT_PARSER_VERSION = 5
 # A line is a running header/footer when it appears on at least this share of pages.
 BOILERPLATE_PAGE_RATIO = 0.3
 BOILERPLATE_MIN_PAGES = 3

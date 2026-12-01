@@ -105,6 +105,32 @@ class HybridFusionTest(unittest.TestCase):
         self.assertEqual([result["position"] for result in fused], [7, 0, 1])
         self.assertEqual(fused[0]["keyword_rank"], 1)
 
+    def test_keyword_candidates_outside_dense_top_join_the_pool(self) -> None:
+        service = self._service()
+        service.retrieval_mode = "hybrid"
+        service.store.search.return_value = [{"position": 0}, {"position": 1}]
+        service.store.keyword_candidates.return_value = [1, 5]
+        service.store.search_positions.return_value = [{"position": 5}, {"position": 0}, {"position": 1}]
+
+        results = service._search_candidates("câu hỏi", np.zeros(4), 2)
+
+        service.store.search_positions.assert_called_once_with(mock.ANY, [0, 1, 5], top_k=3)
+        self.assertEqual([result["position"] for result in results], [5, 0, 1])
+
+    def test_dense_mode_ignores_keyword_candidates(self) -> None:
+        service = self._service()
+        service.retrieval_mode = "dense"
+        service.store.search.return_value = [{"position": 0}]
+        self.assertEqual(service._search_candidates("câu hỏi", np.zeros(4), 2), [{"position": 0}])
+        service.store.keyword_candidates.assert_not_called()
+
+
+class KeywordCandidatesTest(unittest.TestCase):
+    def test_only_chunks_sharing_a_term_are_returned(self) -> None:
+        store = VectorStore("unused")
+        store.metadata = [{"text": "lạm phát tăng"}, {"text": "xuất khẩu"}, {"text": "lạm phát giảm mạnh"}]
+        self.assertEqual(sorted(store.keyword_candidates("lạm phát", 5)), [0, 2])
+
 
 class StructureCandidatesTest(unittest.TestCase):
     def test_only_chunks_of_the_named_box_are_scored(self) -> None:

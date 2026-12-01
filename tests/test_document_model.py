@@ -155,3 +155,11 @@ class KinhteVNStructureTest(unittest.TestCase):
     def test_body_text_has_no_chart_captions(self) -> None:
         body = " ".join(s["text"] for s in self.segments[16] if s["element_type"] == "body")
         self.assertNotIn("Nguồn: Haver Analytics", body)
+
+    def test_source_shared_by_several_figures_is_not_a_stamp(self) -> None:
+        # Figures 26–28 print the same "Nguồn: SBV ..." line three times on page 20.
+        for number in ("26", "27", "28"):
+            self.assertEqual(self.find(20, element_type="figure", figure_no=number)["data_source"], "SBV và tính toán của NHTG")
+
+    def test_source_without_colon(self) -> None:
+        self.assertEqual(self.find(27, element_type="figure", figure_no="47")["data_source"], "MOF và tính toán của NHTG")

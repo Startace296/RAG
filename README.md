@@ -31,17 +31,21 @@ Important settings in `.env`:
 EMBEDDING_MODEL=intfloat/multilingual-e5-small
 EMBEDDING_DOCUMENT_PREFIX="passage: "
 EMBEDDING_QUERY_PREFIX="query: "
-CHUNKING_STRATEGY=parent_child
+CHUNKING_STRATEGY=recursive
 CHUNK_SIZE=300
 CHUNK_OVERLAP=50
 VECTOR_INDEX_TYPE=flat
 TOP_K=5
 RETRIEVAL_MODE=hybrid
+HYBRID_CANDIDATES=10
 RERANKER_MODEL=BAAI/bge-reranker-v2-m3
 SIMILARITY_THRESHOLD=0.795
 MAX_CONTEXT_CHARS=12000
 QWEN_DO_SAMPLE=false
 IMAGE_MIN_SIDE=32
+DOCUMENT_MODEL=structured
+CONTEXT_HEADER=true
+METADATA_FILTERS=true
 EVALUATION_QUESTIONS=evaluation/kinhtevn_questions.jsonl
 ```
 
@@ -49,7 +53,9 @@ EVALUATION_QUESTIONS=evaluation/kinhtevn_questions.jsonl
 
 `SIMILARITY_THRESHOLD` depends on the embedding model. E5 scores sit between about 0.77 and 0.92 even for off-topic questions, so 0.795 only removes clearly unrelated questions. With MiniLM use about 0.25.
 
-`RERANKER_MODEL` re-orders the `HYBRID_CANDIDATES` retrieved chunks with a cross-encoder before the top `TOP_K` go to the LLM. `HYBRID_CANDIDATES=10` keeps that to about 10 seconds per question on CPU with the same accuracy as 20. It runs on CPU (`RERANKER_DEVICE=cpu`) and is downloaded on first use (about 2.3 GB). Leave it empty to turn re-ranking off.
+`RETRIEVAL_MODE=hybrid` takes the `HYBRID_CANDIDATES` nearest chunks from FAISS plus the `HYBRID_CANDIDATES` best BM25 keyword matches, drops those whose dense score is below `SIMILARITY_THRESHOLD`, and orders them by Reciprocal Rank Fusion of the two ranks.
+
+`RERANKER_MODEL` re-orders the best `HYBRID_CANDIDATES` of these chunks with a cross-encoder before the top `TOP_K` go to the LLM. `HYBRID_CANDIDATES=10` keeps that to about 10 seconds per question on CPU with the same accuracy as 20. It runs on CPU (`RERANKER_DEVICE=cpu`) and is downloaded on first use (about 2.3 GB). Leave it empty to turn re-ranking off.
 
 `QWEN_TEMPERATURE`, `QWEN_TOP_P` and `QWEN_TOP_K` only take effect when `QWEN_DO_SAMPLE=true`.
 
@@ -127,6 +133,12 @@ Compare dense, hybrid and cross-encoder re-ranking without loading the LLM:
 
 ```powershell
 python evaluation/run_retrieval_eval.py
+```
+
+Check every stored figure, table and box against the PDF (sources, images, box membership, leftover noise):
+
+```powershell
+python evaluation/run_metadata_audit.py
 ```
 
 Run the end-to-end evaluation, including the local LLM:
