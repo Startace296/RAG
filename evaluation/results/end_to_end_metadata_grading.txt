@@ -1,0 +1,52 @@
+Chấm thủ công câu trả lời end-to-end trên 30 câu hỏi metadata
+(hybrid + bge-reranker-v2-m3, 10 ứng viên, top-5, Qwen3-4B, bộ đọc phiên bản 5)
+Câu trả lời: end_to_end_metadata_A.jsonl (A_page), end_to_end_metadata_D.jsonl (D_filters)
+
+Đúng    = nêu đúng mọi ý của đáp án mẫu
+Thiếu   = ý chính đúng nhưng thiếu ý hoặc có một chi tiết sai
+Sai     = sai hoặc không trả lời
+
+id            kiểu      A       D       ghi chú
+meta_fig_01   figure    Thiếu   Đúng    A: chú thích trục sai (">50 = lạm phát m/m")
+meta_fig_02   figure    Thiếu   Đúng    A: nguồn sai (SBV thay vì Fiingroup, lấy từ hình khác trên trang 22)
+meta_fig_03   figure    Đúng    Đúng
+meta_fig_04   figure    Thiếu   Đúng    A: chỉ chép tên hình, trích dẫn trang 7 (mục lục)
+meta_fig_05   figure    Thiếu   Đúng    A: chỉ chép tên hình, thiếu 25,5%
+meta_fig_06   figure    Đúng    Đúng
+meta_src_01   source    Đúng    Đúng
+meta_src_02   source    Đúng    Đúng
+meta_src_03   source    Đúng    Đúng
+meta_src_04   source    Đúng    Đúng
+meta_src_05   source    Đúng    Đúng
+meta_src_06   source    Đúng    Đúng
+meta_src_07   source    Đúng    Đúng
+meta_src_08   source    Đúng    Đúng
+meta_box_01   box       Thiếu   Đúng    A: trộn "ba thách thức" ở trang 31 (ngoài Hộp 3) vào đề xuất của Hộp 3
+meta_box_02   box       Đúng    Đúng
+meta_box_03   box       Đúng    Đúng    A: trả lời "khoảng một phần tư" rồi mới sửa thành 25,5%
+meta_box_04   box       Đúng    Đúng
+meta_tab_01   table     Đúng    Đúng    so khớp từ khóa chấm A = 0 vì A ghi "6,8%", từ khóa là "6.8"
+meta_tab_02   table     Thiếu   Đúng    A: liệt kê 4/5 dự án, thiếu Future Textile
+meta_tab_03   table     Sai     Sai     A: từ chối; D: trả lời 9% (đúng là 5,5%), do hàng tiêu đề cột của Bảng 1 bị xáo trộn
+meta_fc_01    forecast  Đúng    Đúng    so khớp từ khóa = 0 vì từ khóa "4.2", câu trả lời "4,2%"
+meta_fc_02    forecast  Đúng    Đúng    như trên
+meta_fc_03    forecast  Đúng    Đúng    như trên
+meta_time_01  time      Đúng    Đúng
+meta_time_02  time      Đúng    Đúng
+meta_time_03  time      Đúng    Đúng
+meta_time_04  time      Đúng    Đúng
+meta_sec_01   section   Đúng    Đúng
+meta_sec_02   section   Đúng    Đúng
+
+Tổng          A: 23 đúng, 6 thiếu, 1 sai      D: 29 đúng, 0 thiếu, 1 sai
+Theo kiểu     figure  A 2/6  D 6/6
+              source  A 8/8  D 8/8
+              box     A 3/4  D 4/4
+              table   A 1/3  D 2/3
+              forecast A 3/3 D 3/3
+              time    A 4/4  D 4/4
+              section A 2/2  D 2/2
+
+Tự động (từ khóa trong câu trả lời): A 0,756 (20/30 đủ từ khóa), D 0,833 (24/30)
+Trúng trang của nguồn trả về: A 30/30, D 30/30
+Trung vị thời gian: A 21,2 giây, D 19,4 giây

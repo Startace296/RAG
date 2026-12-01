@@ -1,0 +1,107 @@
+{
+  "summary": {
+    "chunks": 146,
+    "by_type": {
+      "document_info": 1,
+      "body": 88,
+      "figure": 54,
+      "table": 3
+    },
+    "field_coverage": {
+      "heading_path": 142,
+      "context_header": 142,
+      "figure_refs": 87,
+      "data_source": 57,
+      "time_periods": 98,
+      "value_types": 28,
+      "box_id": 14,
+      "image_refs": 54
+    }
+  },
+  "checks": [
+    {
+      "check": "Hình có chunk riêng",
+      "passed": 54,
+      "total": 54,
+      "failures": []
+    },
+    {
+      "check": "Hình nằm đúng trang",
+      "passed": 54,
+      "total": 54,
+      "failures": []
+    },
+    {
+      "check": "Hình có data_source",
+      "passed": 54,
+      "total": 54,
+      "failures": []
+    },
+    {
+      "check": "Hình có ảnh, không dùng chung ảnh",
+      "passed": 54,
+      "total": 54,
+      "failures": []
+    },
+    {
+      "check": "Mọi ảnh biểu đồ trên trang được gán cho hình",
+      "passed": 19,
+      "total": 19,
+      "failures": []
+    },
+    {
+      "check": "Hình được trích dẫn có câu bình luận",
+      "passed": 53,
+      "total": 53,
+      "failures": []
+    },
+    {
+      "check": "Bảng có chunk riêng",
+      "passed": 3,
+      "total": 3,
+      "failures": []
+    },
+    {
+      "check": "Bảng có data_source",
+      "passed": 3,
+      "total": 3,
+      "failures": []
+    },
+    {
+      "check": "Hộp được gán box_id",
+      "passed": 3,
+      "total": 3,
+      "failures": []
+    },
+    {
+      "check": "Đoạn văn trích dẫn hình có figure_refs",
+      "passed": 33,
+      "total": 33,
+      "failures": []
+    },
+    {
+      "check": "Đoạn văn không lẫn nguồn của biểu đồ",
+      "passed": 88,
+      "total": 88,
+      "failures": []
+    },
+    {
+      "check": "Không chứa dấu chìm",
+      "passed": 146,
+      "total": 146,
+      "failures": []
+    },
+    {
+      "check": "Không chứa header",
+      "passed": 146,
+      "total": 146,
+      "failures": []
+    },
+    {
+      "check": "Không chứa mục lục",
+      "passed": 146,
+      "total": 146,
+      "failures": []
+    }
+  ]
+}

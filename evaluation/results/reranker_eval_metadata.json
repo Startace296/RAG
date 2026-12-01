@@ -1,0 +1,807 @@
+{
+  "reranker_model": "E:\\All in\\RAG\\rag\\storage\\models\\bge-reranker-v2-m3",
+  "configs": {
+    "hybrid": {
+      "summary": {
+        "questions": 30,
+        "page_hit_rate": 1.0,
+        "mrr": 0.9416666666666667,
+        "context_keyword_ratio": 0.9833333333333333,
+        "avg_context_chars": 3526.233333333333,
+        "avg_retrieve_ms": 20.423476663806166
+      },
+      "questions": [
+        {
+          "id": "meta_fig_01",
+          "pages": [
+            16,
+            16
+          ],
+          "page_hit": true,
+          "reciprocal_rank": 1.0,
+          "keyword_ratio": 1.0,
+          "context_chars": 870
+        },
+        {
+          "id": "meta_fig_02",
+          "pages": [
+            23,
+            22
+          ],
+          "page_hit": true,
+          "reciprocal_rank": 1.0,
+          "keyword_ratio": 1.0,
+          "context_chars": 1417
+        },
+        {
+          "id": "meta_fig_03",
+          "pages": [
+            24,
+            24
+          ],
+          "page_hit": true,
+          "reciprocal_rank": 1.0,
+          "keyword_ratio": 1.0,
+          "context_chars": 1257
+        },
+        {
+          "id": "meta_fig_04",
+          "pages": [
+            15,
+            15
+          ],
+          "page_hit": true,
+          "reciprocal_rank": 1.0,
+          "keyword_ratio": 1.0,
+          "context_chars": 1644
+        },
+        {
+          "id": "meta_fig_05",
+          "pages": [
+            25,
+            25,
+            25
+          ],
+          "page_hit": true,
+          "reciprocal_rank": 1.0,
+          "keyword_ratio": 1.0,
+          "context_chars": 3002
+        },
+        {
+          "id": "meta_fig_06",
+          "pages": [
+            22,
+            21
+          ],
+          "page_hit": true,
+          "reciprocal_rank": 1.0,
+          "keyword_ratio": 1.0,
+          "context_chars": 1324
+        },
+        {
+          "id": "meta_src_01",
+          "pages": [
+            15,
+            30,
+            5,
+            4,
+            15
+          ],
+          "page_hit": true,
+          "reciprocal_rank": 1.0,
+          "keyword_ratio": 1.0,
+          "context_chars": 4783
+        },
+        {
+          "id": "meta_src_02",
+          "pages": [
+            24,
+            24,
+            24,
+            4,
+            23
+          ],
+          "page_hit": true,
+          "reciprocal_rank": 1.0,
+          "keyword_ratio": 1.0,
+          "context_chars": 3819
+        },
+        {
+          "id": "meta_src_03",
+          "pages": [
+            16,
+            16,
+            24,
+            24,
+            19
+          ],
+          "page_hit": true,
+          "reciprocal_rank": 1.0,
+          "keyword_ratio": 1.0,
+          "context_chars": 2539
+        },
+        {
+          "id": "meta_src_04",
+          "pages": [
+            26,
+            28,
+            24,
+            28,
+            17
+          ],
+          "page_hit": true,
+          "reciprocal_rank": 1.0,
+          "keyword_ratio": 1.0,
+          "context_chars": 1534
+        },
+        {
+          "id": "meta_box_01",
+          "pages": [
+            30,
+            30,
+            30
+          ],
+          "page_hit": true,
+          "reciprocal_rank": 1.0,
+          "keyword_ratio": 0.5,
+          "context_chars": 3239
+        },
+        {
+          "id": "meta_box_02",
+          "pages": [
+            19,
+            19,
+            19,
+            19
+          ],
+          "page_hit": true,
+          "reciprocal_rank": 1.0,
+          "keyword_ratio": 1.0,
+          "context_chars": 6696
+        },
+        {
+          "id": "meta_box_03",
+          "pages": [
+            25,
+            25,
+            25,
+            25,
+            25
+          ],
+          "page_hit": true,
+          "reciprocal_rank": 1.0,
+          "keyword_ratio": 1.0,
+          "context_chars": 4490
+        },
+        {
+          "id": "meta_box_04",
+          "pages": [
+            30,
+            30,
+            30
+          ],
+          "page_hit": true,
+          "reciprocal_rank": 1.0,
+          "keyword_ratio": 1.0,
+          "context_chars": 3239
+        },
+        {
+          "id": "meta_tab_01",
+          "pages": [
+            30
+          ],
+          "page_hit": true,
+          "reciprocal_rank": 1.0,
+          "keyword_ratio": 1.0,
+          "context_chars": 852
+        },
+        {
+          "id": "meta_tab_02",
+          "pages": [
+            17,
+            17
+          ],
+          "page_hit": true,
+          "reciprocal_rank": 1.0,
+          "keyword_ratio": 1.0,
+          "context_chars": 2425
+        },
+        {
+          "id": "meta_tab_03",
+          "pages": [
+            12,
+            12,
+            12
+          ],
+          "page_hit": true,
+          "reciprocal_rank": 1.0,
+          "keyword_ratio": 1.0,
+          "context_chars": 3653
+        },
+        {
+          "id": "meta_fc_01",
+          "pages": [
+            29,
+            29,
+            9,
+            30,
+            11
+          ],
+          "page_hit": true,
+          "reciprocal_rank": 0.25,
+          "keyword_ratio": 1.0,
+          "context_chars": 6393
+        },
+        {
+          "id": "meta_fc_02",
+          "pages": [
+            9,
+            30,
+            29,
+            29,
+            15
+          ],
+          "page_hit": true,
+          "reciprocal_rank": 0.5,
+          "keyword_ratio": 1.0,
+          "context_chars": 5264
+        },
+        {
+          "id": "meta_fc_03",
+          "pages": [
+            29,
+            30,
+            9,
+            29,
+            9
+          ],
+          "page_hit": true,
+          "reciprocal_rank": 0.5,
+          "keyword_ratio": 1.0,
+          "context_chars": 5046
+        },
+        {
+          "id": "meta_time_01",
+          "pages": [
+            21,
+            16,
+            16,
+            11,
+            22
+          ],
+          "page_hit": true,
+          "reciprocal_rank": 1.0,
+          "keyword_ratio": 1.0,
+          "context_chars": 4379
+        },
+        {
+          "id": "meta_time_02",
+          "pages": [
+            20,
+            20,
+            21,
+            13,
+            15
+          ],
+          "page_hit": true,
+          "reciprocal_rank": 1.0,
+          "keyword_ratio": 1.0,
+          "context_chars": 6090
+        },
+        {
+          "id": "meta_time_03",
+          "pages": [
+            17,
+            14,
+            14,
+            20,
+            27
+          ],
+          "page_hit": true,
+          "reciprocal_rank": 1.0,
+          "keyword_ratio": 1.0,
+          "context_chars": 6953
+        },
+        {
+          "id": "meta_time_04",
+          "pages": [
+            22,
+            21,
+            23,
+            9,
+            10
+          ],
+          "page_hit": true,
+          "reciprocal_rank": 1.0,
+          "keyword_ratio": 1.0,
+          "context_chars": 5128
+        },
+        {
+          "id": "meta_sec_01",
+          "pages": [
+            27,
+            27,
+            27,
+            28,
+            11
+          ],
+          "page_hit": true,
+          "reciprocal_rank": 1.0,
+          "keyword_ratio": 1.0,
+          "context_chars": 5141
+        },
+        {
+          "id": "meta_sec_02",
+          "pages": [
+            20,
+            20,
+            20,
+            20,
+            30
+          ],
+          "page_hit": true,
+          "reciprocal_rank": 1.0,
+          "keyword_ratio": 1.0,
+          "context_chars": 4658
+        },
+        {
+          "id": "meta_src_05",
+          "pages": [
+            20,
+            20,
+            20,
+            27,
+            30
+          ],
+          "page_hit": true,
+          "reciprocal_rank": 1.0,
+          "keyword_ratio": 1.0,
+          "context_chars": 2193
+        },
+        {
+          "id": "meta_src_06",
+          "pages": [
+            21,
+            21,
+            12,
+            11,
+            20
+          ],
+          "page_hit": true,
+          "reciprocal_rank": 1.0,
+          "keyword_ratio": 1.0,
+          "context_chars": 1993
+        },
+        {
+          "id": "meta_src_07",
+          "pages": [
+            18,
+            18,
+            19,
+            24,
+            5
+          ],
+          "page_hit": true,
+          "reciprocal_rank": 1.0,
+          "keyword_ratio": 1.0,
+          "context_chars": 3373
+        },
+        {
+          "id": "meta_src_08",
+          "pages": [
+            27,
+            20,
+            30,
+            20,
+            18
+          ],
+          "page_hit": true,
+          "reciprocal_rank": 1.0,
+          "keyword_ratio": 1.0,
+          "context_chars": 2393
+        }
+      ]
+    },
+    "hybrid+rerank": {
+      "summary": {
+        "questions": 30,
+        "page_hit_rate": 1.0,
+        "mrr": 0.9361111111111111,
+        "context_keyword_ratio": 0.9833333333333333,
+        "avg_context_chars": 3700.9666666666667,
+        "avg_retrieve_ms": 6004.034119999657
+      },
+      "questions": [
+        {
+          "id": "meta_fig_01",
+          "pages": [
+            16,
+            16
+          ],
+          "page_hit": true,
+          "reciprocal_rank": 1.0,
+          "keyword_ratio": 1.0,
+          "context_chars": 870
+        },
+        {
+          "id": "meta_fig_02",
+          "pages": [
+            23,
+            22
+          ],
+          "page_hit": true,
+          "reciprocal_rank": 1.0,
+          "keyword_ratio": 1.0,
+          "context_chars": 1417
+        },
+        {
+          "id": "meta_fig_03",
+          "pages": [
+            24,
+            24
+          ],
+          "page_hit": true,
+          "reciprocal_rank": 1.0,
+          "keyword_ratio": 1.0,
+          "context_chars": 1257
+        },
+        {
+          "id": "meta_fig_04",
+          "pages": [
+            15,
+            15
+          ],
+          "page_hit": true,
+          "reciprocal_rank": 1.0,
+          "keyword_ratio": 1.0,
+          "context_chars": 1644
+        },
+        {
+          "id": "meta_fig_05",
+          "pages": [
+            25,
+            25,
+            25
+          ],
+          "page_hit": true,
+          "reciprocal_rank": 1.0,
+          "keyword_ratio": 1.0,
+          "context_chars": 3002
+        },
+        {
+          "id": "meta_fig_06",
+          "pages": [
+            22,
+            21
+          ],
+          "page_hit": true,
+          "reciprocal_rank": 1.0,
+          "keyword_ratio": 1.0,
+          "context_chars": 1324
+        },
+        {
+          "id": "meta_src_01",
+          "pages": [
+            15,
+            15,
+            5,
+            30,
+            4
+          ],
+          "page_hit": true,
+          "reciprocal_rank": 1.0,
+          "keyword_ratio": 1.0,
+          "context_chars": 4783
+        },
+        {
+          "id": "meta_src_02",
+          "pages": [
+            24,
+            24,
+            24,
+            4,
+            4
+          ],
+          "page_hit": true,
+          "reciprocal_rank": 1.0,
+          "keyword_ratio": 1.0,
+          "context_chars": 4099
+        },
+        {
+          "id": "meta_src_03",
+          "pages": [
+            16,
+            16,
+            5,
+            8,
+            4
+          ],
+          "page_hit": true,
+          "reciprocal_rank": 1.0,
+          "keyword_ratio": 1.0,
+          "context_chars": 3603
+        },
+        {
+          "id": "meta_src_04",
+          "pages": [
+            26,
+            26,
+            28,
+            28,
+            26
+          ],
+          "page_hit": true,
+          "reciprocal_rank": 1.0,
+          "keyword_ratio": 1.0,
+          "context_chars": 3414
+        },
+        {
+          "id": "meta_box_01",
+          "pages": [
+            30,
+            30,
+            30
+          ],
+          "page_hit": true,
+          "reciprocal_rank": 1.0,
+          "keyword_ratio": 0.5,
+          "context_chars": 3239
+        },
+        {
+          "id": "meta_box_02",
+          "pages": [
+            19,
+            19,
+            19,
+            19
+          ],
+          "page_hit": true,
+          "reciprocal_rank": 1.0,
+          "keyword_ratio": 1.0,
+          "context_chars": 6696
+        },
+        {
+          "id": "meta_box_03",
+          "pages": [
+            25,
+            25,
+            25,
+            25,
+            25
+          ],
+          "page_hit": true,
+          "reciprocal_rank": 1.0,
+          "keyword_ratio": 1.0,
+          "context_chars": 4490
+        },
+        {
+          "id": "meta_box_04",
+          "pages": [
+            30,
+            30,
+            30
+          ],
+          "page_hit": true,
+          "reciprocal_rank": 1.0,
+          "keyword_ratio": 1.0,
+          "context_chars": 3239
+        },
+        {
+          "id": "meta_tab_01",
+          "pages": [
+            30
+          ],
+          "page_hit": true,
+          "reciprocal_rank": 1.0,
+          "keyword_ratio": 1.0,
+          "context_chars": 852
+        },
+        {
+          "id": "meta_tab_02",
+          "pages": [
+            17,
+            17
+          ],
+          "page_hit": true,
+          "reciprocal_rank": 1.0,
+          "keyword_ratio": 1.0,
+          "context_chars": 2425
+        },
+        {
+          "id": "meta_tab_03",
+          "pages": [
+            12,
+            12,
+            12
+          ],
+          "page_hit": true,
+          "reciprocal_rank": 1.0,
+          "keyword_ratio": 1.0,
+          "context_chars": 3653
+        },
+        {
+          "id": "meta_fc_01",
+          "pages": [
+            29,
+            9,
+            29,
+            30,
+            22
+          ],
+          "page_hit": true,
+          "reciprocal_rank": 0.25,
+          "keyword_ratio": 1.0,
+          "context_chars": 5318
+        },
+        {
+          "id": "meta_fc_02",
+          "pages": [
+            29,
+            9,
+            30,
+            9,
+            29
+          ],
+          "page_hit": true,
+          "reciprocal_rank": 0.3333333333333333,
+          "keyword_ratio": 1.0,
+          "context_chars": 6317
+        },
+        {
+          "id": "meta_fc_03",
+          "pages": [
+            29,
+            30,
+            29,
+            29,
+            9
+          ],
+          "page_hit": true,
+          "reciprocal_rank": 0.5,
+          "keyword_ratio": 1.0,
+          "context_chars": 5014
+        },
+        {
+          "id": "meta_time_01",
+          "pages": [
+            21,
+            22,
+            22,
+            11,
+            11
+          ],
+          "page_hit": true,
+          "reciprocal_rank": 1.0,
+          "keyword_ratio": 1.0,
+          "context_chars": 2970
+        },
+        {
+          "id": "meta_time_02",
+          "pages": [
+            20,
+            21,
+            20,
+            13,
+            16
+          ],
+          "page_hit": true,
+          "reciprocal_rank": 1.0,
+          "keyword_ratio": 1.0,
+          "context_chars": 5761
+        },
+        {
+          "id": "meta_time_03",
+          "pages": [
+            17,
+            17,
+            20,
+            14,
+            14
+          ],
+          "page_hit": true,
+          "reciprocal_rank": 1.0,
+          "keyword_ratio": 1.0,
+          "context_chars": 6500
+        },
+        {
+          "id": "meta_time_04",
+          "pages": [
+            22,
+            21,
+            30,
+            23,
+            9
+          ],
+          "page_hit": true,
+          "reciprocal_rank": 1.0,
+          "keyword_ratio": 1.0,
+          "context_chars": 4345
+        },
+        {
+          "id": "meta_sec_01",
+          "pages": [
+            27,
+            27,
+            27,
+            29,
+            28
+          ],
+          "page_hit": true,
+          "reciprocal_rank": 1.0,
+          "keyword_ratio": 1.0,
+          "context_chars": 5992
+        },
+        {
+          "id": "meta_sec_02",
+          "pages": [
+            20,
+            20,
+            20,
+            20,
+            30
+          ],
+          "page_hit": true,
+          "reciprocal_rank": 1.0,
+          "keyword_ratio": 1.0,
+          "context_chars": 3943
+        },
+        {
+          "id": "meta_src_05",
+          "pages": [
+            20,
+            20,
+            20,
+            20,
+            27
+          ],
+          "page_hit": true,
+          "reciprocal_rank": 1.0,
+          "keyword_ratio": 1.0,
+          "context_chars": 3615
+        },
+        {
+          "id": "meta_src_06",
+          "pages": [
+            21,
+            12,
+            21,
+            20,
+            11
+          ],
+          "page_hit": true,
+          "reciprocal_rank": 1.0,
+          "keyword_ratio": 1.0,
+          "context_chars": 2732
+        },
+        {
+          "id": "meta_src_07",
+          "pages": [
+            18,
+            18,
+            19,
+            5,
+            24
+          ],
+          "page_hit": true,
+          "reciprocal_rank": 1.0,
+          "keyword_ratio": 1.0,
+          "context_chars": 3373
+        },
+        {
+          "id": "meta_src_08",
+          "pages": [
+            27,
+            30,
+            27,
+            27,
+            29
+          ],
+          "page_hit": true,
+          "reciprocal_rank": 1.0,
+          "keyword_ratio": 1.0,
+          "context_chars": 5142
+        }
+      ]
+    }
+  }
+}

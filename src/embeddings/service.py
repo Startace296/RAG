@@ -69,6 +69,19 @@ class EmbeddingService:
         """
         return self._encode([self._with_prefix(query, self.query_prefix)])
 
+    def document_token_counts(self, chunks: Sequence[Mapping[str, Any]]) -> list[int]:
+        """Return the number of model tokens of each chunk as ``embed_documents`` encodes it.
+
+        The model reads at most ``max_seq_length`` tokens; a larger count means
+        the end of the chunk is cut off before embedding.
+        """
+        texts = [self._with_prefix(str(chunk["text"]), self.document_prefix) for chunk in chunks]
+        return [len(input_ids) for input_ids in self.model.tokenizer(texts)["input_ids"]]
+
+    @property
+    def max_seq_length(self) -> int:
+        return int(self.model.max_seq_length)
+
     def encode(self, texts: Sequence[str]) -> np.ndarray:
         """Embed raw texts.
 

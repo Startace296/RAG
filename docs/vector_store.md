@@ -124,9 +124,10 @@ Project hiện dùng FAISS local để đơn giản và dễ benchmark. Nếu tr
 
 Embedding làm "loãng" một câu ngắn chứa đáp án nằm trong chunk dài nhiều chủ đề. Vì vậy app mặc định dùng `RETRIEVAL_MODE=hybrid`:
 
-1. FAISS lấy `HYBRID_CANDIDATES` chunk gần nhất và bỏ các chunk có điểm dense dưới `SIMILARITY_THRESHOLD`.
-2. `BM25Index` (`src/retrieval/bm25.py`) chấm điểm từ khóa cho toàn bộ chunk, build trong RAM lúc truy vấn đầu tiên.
-3. Các candidate được xếp lại bằng Reciprocal Rank Fusion: `1/(k + hạng dense) + 1/(k + hạng BM25)` với `k = HYBRID_RRF_K`, rồi lấy `TOP_K` chunk.
+1. FAISS lấy `HYBRID_CANDIDATES` chunk gần nhất.
+2. `BM25Index` (`src/retrieval/bm25.py`) chấm điểm từ khóa cho toàn bộ chunk (build trong RAM lúc truy vấn đầu tiên) và thêm vào danh sách tối đa `HYBRID_CANDIDATES` chunk BM25 tốt nhất có chung từ với câu hỏi. Nhờ vậy chunk chứa đúng số liệu, tên riêng nhưng nằm ngoài top dense vẫn được xét.
+3. Mọi candidate được chấm điểm dense chính xác; chunk dưới `SIMILARITY_THRESHOLD` bị bỏ.
+4. Các candidate được xếp lại bằng Reciprocal Rank Fusion: `1/(k + hạng dense) + 1/(k + hạng BM25)` với `k = HYBRID_RRF_K`. `HYBRID_CANDIDATES` chunk đầu đi tiếp vào reranker (nếu có), rồi lấy `TOP_K` chunk.
 
 Ngưỡng vẫn áp lên điểm dense, nên câu hỏi ngoài tài liệu vẫn không có context. Đặt `RETRIEVAL_MODE=dense` để quay về FAISS thuần.
 
@@ -145,7 +146,7 @@ Kết quả retrieval trên 29 câu `kinhtevn_questions.jsonl` (e5-small, recurs
 | Hybrid, text gốc | 1.000 | 0.980 |
 | Hybrid, bỏ header (mặc định) | 1.000 | 0.991 |
 
-`HYBRID_CANDIDATES` 10 hay 20 cho cùng kết quả trên chỉ mục hiện tại (keyword 0.991, MRR 0.943), nên mặc định là 10 để reranker chỉ chấm 10 chunk; `HYBRID_RRF_K` 20 hay 60 không đổi kết quả.
+Khi có reranker, `HYBRID_CANDIDATES` 10 hay 20 cho cùng kết quả trên chỉ mục hiện tại (keyword 0.991, MRR 0.948; không có reranker là 0.891 và 0.908), nên mặc định là 10 để reranker chỉ chấm 10 chunk; `HYBRID_RRF_K` 20 hay 60 không đổi kết quả.
 
 ## Cross-encoder reranker
 

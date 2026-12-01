@@ -1,0 +1,12 @@
+D_v4 dense metadata30 page_hit=0.967 mrr=0.911 precision=0.677 keyword=0.900 context_chars=4347.033
+  source page_hit=1.000 mrr=0.938 precision=0.475 keyword=0.750 context_chars=4459.375
+   meta_src_05 rr 1.0 kw 0.0 prec 0.8
+   meta_src_06 rr 0.5 kw 0.0 prec 0.2
+   meta_src_07 rr 1.0 kw 1.0 prec 0.4
+   meta_src_08 rr 1.0 kw 1.0 prec 0.8
+D_v4 hybrid metadata30 page_hit=1.000 mrr=0.878 precision=0.657 keyword=0.967 context_chars=4264.533
+  source page_hit=1.000 mrr=0.760 precision=0.450 keyword=0.875 context_chars=4228.250
+   meta_src_05 rr 0.5 kw 1.0 prec 0.8
+   meta_src_06 rr 0.25 kw 0.0 prec 0.2
+   meta_src_07 rr 1.0 kw 1.0 prec 0.4
+   meta_src_08 rr 0.33 kw 1.0 prec 0.6

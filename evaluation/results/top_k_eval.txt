@@ -1,0 +1,16 @@
+dense@1           page_hit_rate=0.793 mrr=0.793 context_keyword_ratio=0.876 avg_context_chars=1028.931 avg_retrieve_ms=24.433
+dense@3           page_hit_rate=1.000 mrr=0.891 context_keyword_ratio=0.991 avg_context_chars=3312.034 avg_retrieve_ms=24.433
+dense@5           page_hit_rate=1.000 mrr=0.891 context_keyword_ratio=0.991 avg_context_chars=5541.241 avg_retrieve_ms=24.433
+dense@8           page_hit_rate=1.000 mrr=0.891 context_keyword_ratio=0.991 avg_context_chars=8883.621 avg_retrieve_ms=24.433
+dense@10          page_hit_rate=1.000 mrr=0.891 context_keyword_ratio=0.991 avg_context_chars=10976.517 avg_retrieve_ms=24.433
+hybrid@1          page_hit_rate=0.793 mrr=0.793 context_keyword_ratio=0.937 avg_context_chars=943.793 avg_retrieve_ms=26.244
+hybrid@3          page_hit_rate=1.000 mrr=0.891 context_keyword_ratio=0.991 avg_context_chars=3225.103 avg_retrieve_ms=26.244
+hybrid@5          page_hit_rate=1.000 mrr=0.891 context_keyword_ratio=0.991 avg_context_chars=5547.172 avg_retrieve_ms=26.244
+hybrid@8          page_hit_rate=1.000 mrr=0.891 context_keyword_ratio=0.991 avg_context_chars=8638.414 avg_retrieve_ms=26.244
+hybrid@10         page_hit_rate=1.000 mrr=0.891 context_keyword_ratio=0.991 avg_context_chars=10781.724 avg_retrieve_ms=26.244
+hybrid+rerank@1   page_hit_rate=0.897 mrr=0.897 context_keyword_ratio=0.964 avg_context_chars=1106.690 avg_retrieve_ms=9508.310
+hybrid+rerank@3   page_hit_rate=1.000 mrr=0.948 context_keyword_ratio=0.991 avg_context_chars=3301.310 avg_retrieve_ms=9508.310
+hybrid+rerank@5   page_hit_rate=1.000 mrr=0.948 context_keyword_ratio=0.991 avg_context_chars=5567.552 avg_retrieve_ms=9508.310
+hybrid+rerank@8   page_hit_rate=1.000 mrr=0.948 context_keyword_ratio=0.991 avg_context_chars=8629.310 avg_retrieve_ms=9508.310
+hybrid+rerank@10  page_hit_rate=1.000 mrr=0.948 context_keyword_ratio=0.991 avg_context_chars=10781.724 avg_retrieve_ms=9508.310
+Report: evaluation\results\top_k_eval.json

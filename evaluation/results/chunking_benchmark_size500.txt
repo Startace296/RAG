@@ -1,8 +1,9 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
 PDF: KinhteVN.pdf | questions: kinhtevn_questions.jsonl (29)
 Consider using the pymupdf_layout package for a greatly improved page layout analysis.
 strategy        chunk_size  overlap  chunks  queries   hit@5  precision@5  recall@5     mrr  ndcg@5  build_s  retrieval_ms
 --------------  ----------  -------  ------  -------  ------  -----------  --------  ------  ------  -------  ------------
-fixed_word             500       50      57       29  0.8966       0.2138    0.8966  0.7483  0.7823   6.9111        0.1194
-recursive              500       50      59       29  0.8621       0.2069    0.8621  0.7270  0.7620   7.7847        0.1229
-parent_child           500       50      61       29  0.8966       0.2276    0.8966  0.7483  0.7742   7.4402        0.1255
-sliding_window         500       50      57       29  0.8966       0.2138    0.8966  0.7483  0.7823   7.0898        0.1264
+fixed_word             500       50      53       29  0.9310       0.2207    0.9138  0.8017  0.8254   6.5154        0.1281
+recursive              500       50      58       29  0.9655       0.2276    0.9483  0.8103  0.8369   7.0615        0.1393
+parent_child           500       50      57       29  0.9655       0.2552    0.9483  0.7960  0.8238   6.7958        0.1331
+sliding_window         500       50      53       29  0.9310       0.2207    0.9138  0.8017  0.8254   6.5464        0.1325

@@ -1,0 +1,21 @@
+[A_page] building index ...
+A_page        dense  original page_hit=0.966 mrr=0.880 precision=0.368 keyword=0.957 context_chars=6502.759
+A_page        dense  metadata page_hit=0.733 mrr=0.653 precision=0.280 keyword=0.733 context_chars=6433.667
+A_page        hybrid original page_hit=1.000 mrr=0.943 precision=0.409 keyword=0.991 context_chars=6395.448
+A_page        hybrid metadata page_hit=0.933 mrr=0.661 precision=0.347 keyword=0.867 context_chars=6401.300
+[B_structured] building index ...
+B_structured  dense  original page_hit=0.966 mrr=0.848 precision=0.410 keyword=0.991 context_chars=5853.897
+B_structured  dense  metadata page_hit=0.900 mrr=0.766 precision=0.340 keyword=0.867 context_chars=5595.800
+B_structured  hybrid original page_hit=1.000 mrr=0.897 precision=0.431 keyword=0.991 context_chars=6034.483
+B_structured  hybrid metadata page_hit=0.933 mrr=0.794 precision=0.393 keyword=0.917 context_chars=5627.200
+[C_header] building index ...
+C_header      dense  original page_hit=1.000 mrr=0.868 precision=0.417 keyword=0.991 context_chars=5951.483
+C_header      dense  metadata page_hit=0.867 mrr=0.778 precision=0.400 keyword=0.867 context_chars=5520.400
+C_header      hybrid original page_hit=1.000 mrr=0.891 precision=0.452 keyword=0.991 context_chars=6165.207
+C_header      hybrid metadata page_hit=0.933 mrr=0.833 precision=0.447 keyword=0.917 context_chars=5567.533
+[D_filters] building index ...
+D_filters     dense  original page_hit=1.000 mrr=0.891 precision=0.445 keyword=0.991 context_chars=5966.345
+D_filters     dense  metadata page_hit=0.967 mrr=0.911 precision=0.670 keyword=0.967 context_chars=4306.833
+D_filters     hybrid original page_hit=1.000 mrr=0.891 precision=0.466 keyword=0.991 context_chars=6044.897
+D_filters     hybrid metadata page_hit=1.000 mrr=0.942 precision=0.643 keyword=1.000 context_chars=4020.733
+Report: E:\All in\RAG\rag\evaluation\results\document_model_eval.json
